@@ -1,0 +1,1 @@
+export { MenuItemConfig, MAIN_MENU_ITEMS } from '@/types/config';
