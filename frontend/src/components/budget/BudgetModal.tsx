@@ -13,7 +13,7 @@ import { budgetSchema } from '../../schemas/budget.schema';
 import type { BudgetModalProps } from '@/types/components';
 
 export const BudgetModal: React.FC<BudgetModalProps> = ({
-  open, onClose, onSuccess, budget, categories = []
+  open, onClose, onSubmit, budget, categories = []
 }) => {
   const t = useTranslations('Budgets');
   const tCat = useTranslations('Categories');
@@ -55,8 +55,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
   const onFormSubmit = async (data: any) => {
     try {
       setLoading(true);
-      // In your actual implementation, call the API here
-      onSuccess();
+      await onSubmit(data);
       onClose();
     } finally {
       setLoading(false);

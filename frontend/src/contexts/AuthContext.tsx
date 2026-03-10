@@ -24,7 +24,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('user', JSON.stringify(userData));
     // Set a cookie for middleware to see
     document.cookie = `user=${encodeURIComponent(JSON.stringify(userData))}; path=/; max-age=86400; SameSite=Lax`;
-    router.push('/dashboard');
+    
+    // Redirect to the original page if it exists, otherwise to dashboard
+    const params = new URLSearchParams(window.location.search);
+    const from = params.get('from');
+    router.push(from || '/dashboard');
   };
 
   const logoutState = () => {

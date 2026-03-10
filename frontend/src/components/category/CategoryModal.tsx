@@ -12,7 +12,7 @@ import { useSnackbar } from '../../components/common/CommonSnackbar';
 import { categorySchema } from '../../schemas/category.schema';
 import type { CategoryModalProps } from '@/types/components';
 
-export const CategoryModal: React.FC<CategoryModalProps> = ({ open, onClose, onSuccess, category }) => {
+export const CategoryModal: React.FC<CategoryModalProps> = ({ open, onClose, onSubmit, category }) => {
   const t = useTranslations('Categories');
   const tCommon = useTranslations('Common');
   const [loading, setLoading] = useState(false);
@@ -37,9 +37,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({ open, onClose, onS
   const onFormSubmit = async (data: CategoryFormData) => {
     try {
       setLoading(true);
-      // In your actual implementation, call the API here
-      // For now, just call onSuccess
-      onSuccess();
+      await onSubmit(data);
       onClose();
     } finally {
       setLoading(false);

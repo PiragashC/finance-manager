@@ -14,7 +14,7 @@ import { transactionSchema } from '../../schemas/transaction.schema';
 import type { TransactionModalProps } from '@/types/components';
 
 export const TransactionModal: React.FC<TransactionModalProps> = ({
-  open, onClose, onSuccess, transaction, categories
+  open, onClose, onSubmit, transaction, categories
 }) => {
   const t = useTranslations('Transactions');
   const tCat = useTranslations('Categories');
@@ -64,8 +64,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({
   const onFormSubmit = async (data: TransactionFormData) => {
     try {
       setLoading(true);
-      // In your actual implementation, call the API here
-      onSuccess();
+      await onSubmit(data);
       onClose();
     } finally {
       setLoading(false);

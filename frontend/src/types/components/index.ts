@@ -9,14 +9,14 @@ export interface HeaderProps {
 export interface CategoryModalProps {
   open: boolean;
   onClose: () => void;
-  onSuccess: () => void;
+  onSubmit: (data: any) => Promise<void>;
   category?: any;
 }
 
 export interface BudgetModalProps {
   open: boolean;
   onClose: () => void;
-  onSuccess: () => void;
+  onSubmit: (data: any) => Promise<void>;
   budget?: any;
   categories?: any[];
 }
@@ -24,7 +24,7 @@ export interface BudgetModalProps {
 export interface TransactionModalProps {
   open: boolean;
   onClose: () => void;
-  onSuccess: () => void;
+  onSubmit: (data: any) => Promise<void>;
   transaction?: any;
   categories: any[];
 }
